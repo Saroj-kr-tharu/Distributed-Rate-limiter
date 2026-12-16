@@ -72,7 +72,9 @@ async function gracefulShutdown(signal: NodeJS.Signals) {
     await redisClient.quit();
     logger.info('Redis client disconnected');
   } catch (e) {
+    console.logg("e");
     logger.error('Error disconnecting Redis', {
+      
       error: (e as Error).message,
     });
   }
